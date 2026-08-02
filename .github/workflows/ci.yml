@@ -63,13 +63,10 @@ jobs:
     needs: [lint-and-build, unit-tests]
     runs-on: ubuntu-latest
 
-    # TODO: Enable when the backend service (nest-auth-hybrid) is available in CI.
-    # Requires: Nest.js API at :3000, Redis, and the Next.js app at :3001
-    # The e2e global-setup registers a user against the backend and creates
-    # auth state files — both of which need the real API running.
-    #
-    # To run locally: `npm run dev` + `npm run test:e2e` (or `npm run test:e2e:ui`)
-    if: false
+    # Standalone e2e run: the Playwright webServer builds and starts the app
+    # (npm run build && npm run start on :3001). Backend-dependent specs are
+    # skipped unless E2E_BACKEND_URL points at a real VaultAuth backend; the
+    # smoke and security-headers specs run against the standalone app alone.
 
     steps:
       - name: Checkout
@@ -85,9 +82,9 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install chromium
+        run: npx playwright install chromium --with-deps
 
       - name: Run e2e tests
-        run: npx playwright test
+        run: npm run test:e2e
         env:
           NEXT_PUBLIC_APP_URL: http://localhost:3001
