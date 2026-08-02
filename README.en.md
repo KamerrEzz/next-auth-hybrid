@@ -38,7 +38,7 @@
 - **Session management** — list active sessions, revoke individual or all-other devices
 
 ### Security
-- **Route middleware** — `src/middleware.ts` protects every `/dashboard/*` route before render; unauthenticated requests redirect to `/login?from=<path>`
+- **Route middleware** — `src/proxy.ts` protects every `/dashboard/*` route before render; unauthenticated requests redirect to `/login?from=<path>`
 - **HTTP security headers** — `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` (HSTS with preload) and a full `Content-Security-Policy` — all applied in `next.config.ts`
 - **Backend URL never public** — `BACKEND_URL` env var (no `NEXT_PUBLIC_` prefix) is only read server-side; the client never sees the internal backend address
 - **Cookie forwarding** — `Set-Cookie` headers from the backend are forwarded to the browser through a typed parser that handles base64 `=` padding in JWT values correctly
@@ -94,7 +94,7 @@ src/
 ├── lib/
 │   ├── api.ts              # Axios instance with CSRF interceptor
 │   └── env.ts              # Runtime env validation (Zod)
-└── middleware.ts            # Route protection
+└── proxy.ts                 # Route protection
 ```
 
 ---

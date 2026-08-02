@@ -57,3 +57,34 @@ jobs:
         run: npm test -- --run
         env:
           NEXT_PUBLIC_APP_URL: http://localhost:3001
+
+  e2e-tests:
+    name: E2E Tests
+    needs: [lint-and-build, unit-tests]
+    runs-on: ubuntu-latest
+
+    # Standalone e2e run: the Playwright webServer builds and starts the app
+    # (npm run build && npm run start on :3001). Backend-dependent specs are
+    # skipped unless E2E_BACKEND_URL points at a real VaultAuth backend; the
+    # smoke and security-headers specs run against the standalone app alone.
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Run e2e tests
+        run: npm run test:e2e
+        env:
+          NEXT_PUBLIC_APP_URL: http://localhost:3001

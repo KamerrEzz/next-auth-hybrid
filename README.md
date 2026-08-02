@@ -45,7 +45,7 @@
 - **`useMe` con redirección opt-in** — el hook no redirige a `/login` por defecto al recibir un 401; solo el layout protegido activa la redirección mediante `useMe({ redirectOnUnauthenticated: true })`. Esto evita conflictos durante la carga de páginas públicas (como la de consentimiento).
 
 ### Seguridad
-- **Middleware de rutas** — `src/middleware.ts` protege `/dashboard/*` y `/developer/*` antes del render; las peticiones no autenticadas redirigen a `/login?from=<ruta>`
+- **Middleware de rutas** — `src/proxy.ts` protege `/dashboard/*` y `/developer/*` antes del render; las peticiones no autenticadas redirigen a `/login?from=<ruta>`
 - **Cabeceras de seguridad HTTP** — `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` (HSTS con preload) y una `Content-Security-Policy` completa — todas aplicadas en `next.config.ts`
 - **URL del backend nunca pública** — la variable de entorno `BACKEND_URL` (sin prefijo `NEXT_PUBLIC_`) solo se lee en el servidor; el cliente nunca ve la dirección interna del backend
 - **Reenvío de cookies** — las cabeceras `Set-Cookie` del backend se reenvían al navegador mediante un parser tipado que gestiona correctamente el padding `=` en valores JWT en base64
@@ -105,7 +105,7 @@ src/
 ├── lib/
 │   ├── api.ts              # Instancia axios con interceptor CSRF
 │   └── env.ts              # Validación de entorno en tiempo de ejecución (Zod)
-└── middleware.ts            # Protección de /dashboard/* y /developer/*
+└── proxy.ts                 # Protección de /dashboard/* y /developer/*
 ```
 
 ---
@@ -219,7 +219,7 @@ En `src/components/app-sidebar.tsx`, elimina el bloque `SidebarMenuItem` con `hr
 
 ### 3. Reducir el matcher del middleware
 
-En `src/middleware.ts`, elimina `/developer` de la lista de prefijos protegidos y el patrón `/developer/:path*` del `matcher`:
+En `src/proxy.ts`, elimina `/developer` de la lista de prefijos protegidos y el patrón `/developer/:path*` del `matcher`:
 
 ```ts
 // Antes

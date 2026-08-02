@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+test.skip(!process.env.E2E_BACKEND_URL, 'requires VaultAuth backend');
+
 test.use({ storageState: 'e2e/.auth/user.json' });
 
 test.describe('Notas', () => {

@@ -15,9 +15,14 @@ export default async function RegisterPage() {
   if (!csrfToken) {
     // Hacer request al backend para obtener CSRF token
     const apiUrl = process.env.BACKEND_URL || 'http://localhost:3000';
-    await fetch(`${apiUrl}/auth/csrf`, {
-      credentials: 'include',
-    });
+    try {
+      await fetch(`${apiUrl}/auth/csrf`, {
+        credentials: 'include',
+      });
+    } catch {
+      // CSRF cookie pre-warm is a no-op when the backend is unreachable;
+      // the register form still renders and submits through server actions.
+    }
   }
 
   return <RegisterForm />;

@@ -24,10 +24,17 @@ function clearRateLimitKeys() {
 }
 
 export default async function globalSetup() {
-  clearRateLimitKeys();
-
   const authDir = path.join(process.cwd(), 'e2e', '.auth');
   mkdirSync(authDir, { recursive: true });
+
+  // Registration against the VaultAuth backend is only possible when a backend
+  // is available. Without one, backend-dependent specs are skipped at the file
+  // level and there is nothing to set up here.
+  if (!process.env.E2E_BACKEND_URL) {
+    return;
+  }
+
+  clearRateLimitKeys();
 
   const browser = await chromium.launch();
 
