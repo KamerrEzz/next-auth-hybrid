@@ -3,7 +3,14 @@ import { TEST_PASSWORD, registerUser, loginUser } from './helpers';
 import { readFileSync } from 'fs';
 import path from 'path';
 
-const mainEmail = readFileSync(path.join(process.cwd(), 'e2e', '.auth', 'email.txt'), 'utf-8').trim();
+test.skip(!process.env.E2E_BACKEND_URL, 'requires VaultAuth backend');
+
+let mainEmail = '';
+try {
+  mainEmail = readFileSync(path.join(process.cwd(), 'e2e', '.auth', 'email.txt'), 'utf-8').trim();
+} catch {
+  mainEmail = '';
+}
 
 test.describe('Páginas públicas', () => {
   test('la página de login se carga correctamente', async ({ page }) => {

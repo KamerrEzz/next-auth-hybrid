@@ -2,7 +2,14 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'fs';
 import path from 'path';
 
-const mainEmail = readFileSync(path.join(process.cwd(), 'e2e', '.auth', 'email.txt'), 'utf-8').trim();
+test.skip(!process.env.E2E_BACKEND_URL, 'requires VaultAuth backend');
+
+let mainEmail = '';
+try {
+  mainEmail = readFileSync(path.join(process.cwd(), 'e2e', '.auth', 'email.txt'), 'utf-8').trim();
+} catch {
+  mainEmail = '';
+}
 
 test.describe('Protección de rutas', () => {
   test('/dashboard redirige a /login si no hay sesión', async ({ page }) => {
