@@ -17,7 +17,12 @@ export default async function LoginPage({
 
   if (!csrfToken) {
     const apiUrl = process.env.BACKEND_URL || 'http://localhost:3000';
-    await fetch(`${apiUrl}/auth/csrf`, { credentials: 'include' });
+    try {
+      await fetch(`${apiUrl}/auth/csrf`, { credentials: 'include' });
+    } catch {
+      // CSRF cookie pre-warm is a no-op when the backend is unreachable;
+      // the login form still renders and submits through server actions.
+    }
   }
 
   const { from } = await searchParams;
