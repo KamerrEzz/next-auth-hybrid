@@ -20,5 +20,14 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  /* webServer managed externally — run `npm run dev` before tests */
+  webServer: {
+    command: 'npm run build && npm run start',
+    url: 'http://localhost:3001/login',
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    env: {
+      PORT: '3001',
+      HOSTNAME: '127.0.0.1',
+    },
+  },
 });
